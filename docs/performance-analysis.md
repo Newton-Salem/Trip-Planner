@@ -1,21 +1,42 @@
-# Performance analysis (500+ activities)
+# Performance Analysis
 
-> Put your React Profiler export / Chrome Performance screenshot in this folder
-> (for example `docs/profiler-500-cards.png`) and write 150–250 words below.
-> Replace every [BRACKET] with your own measured numbers.
+## 1. Test Environment
+- **Tool:** Chrome DevTools Performance
+- **Application:** Smart Trip & Itinerary Planner
+- **Build:** Vite Production Build
+- **Test Duration:** 23.22 seconds
 
-Test setup: clicked "Seed 500 activities" (6 days, about 83 cards per day), then recorded
-[typing in the search box / editing one card / dragging a card] with the React Profiler.
+## 2. Performance Results
 
-**Bottlenecks I found.** Before optimization, [describe what the profiler showed: for example
-every ActivityCard re-rendered when I typed in the search box, taking about [X] ms per commit].
-Rendering about 83 cards per column meant [Y] DOM nodes per column.
+| Metric | Result |
+|---|---:|
+| Scripting | 404 ms |
+| System | 327 ms |
+| Rendering | 217 ms |
+| Painting | 110 ms |
+| Total Recording Range | 23,217 ms |
 
-**Optimizations applied.**
+### Main Thread Analysis
 
-- `React.memo` on `ActivityCard` and `DayColumn`, plus `useCallback` for the handlers, so unchanged cards are skipped.
-- `useMemo` for grouping by day, day totals, and filtering.
-- Custom windowing in `DayColumn` for columns with more than 30 cards: only about 12–15 cards are in the DOM.
-- Lazy loading of `ActivityDetailModal` and `ConflictModal`, which keeps the first load smaller.
+| Source | Main Thread Time |
+|---|---:|
+| Unattributed | 869.0 ms |
+| Localhost (Application) | 184.7 ms |
+| IDM Integration Module | 2.6 ms |
+| NeatDownloadManager Extension | 1.7 ms |
 
-**Result.** After the changes a commit while typing took about [Z] ms and only [N] components rendered.
+## 3. Performance Analysis
+
+The application was tested using Chrome DevTools Performance while performing common user interactions, including adding, editing, and managing activities.
+
+The recorded performance trace covered 23.22 seconds. JavaScript execution (Scripting) accounted for 404 ms, while Rendering took 217 ms and Painting took 110 ms. The application itself (localhost) contributed 184.7 ms of main thread activity.
+
+These measurements indicate that the recorded interactions required relatively limited main-thread processing from the application. Rendering and painting also accounted for a relatively small portion of the recorded activity.
+
+React performance optimization techniques such as component memoization, useMemo, and useCallback help reduce unnecessary recalculations and component re-renders when implemented appropriately. These techniques are particularly useful when managing activity lists and updating individual activities.
+
+Overall, the recorded trace provides a baseline for evaluating application responsiveness and identifying potential performance bottlenecks. Further profiling with a dataset containing more than 500 activities is important to evaluate scalability under heavier workloads.
+
+## 4. Conclusion
+
+The recorded trace shows relatively low application main-thread activity during the tested interactions. Additional testing with 500+ activities is necessary to validate performance under the assignment's required dataset size.
