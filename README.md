@@ -35,7 +35,7 @@ The project uses **Mock Service Worker (MSW)** to simulate backend API requests,
 Clone the repository and navigate to the project directory:
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
+git clone (https://github.com/Newton-Salem/Trip-Planner.git)
 cd smart-trip-planner
 ```
 
